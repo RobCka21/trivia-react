@@ -1,9 +1,12 @@
+import { decode } from "html-entities"
+
+
 export default function CorrectionAnswers({chosenAnswer, question}) {
     
     const isCorrect = chosenAnswer === question.goodAnswerIndex
-    const correctAnswer = question.correct_answer
-    const userAnswer = question.allAnswers[chosenAnswer]
-    const currentQuestion = question.question
+    const correctAnswer = decode(question.correct_answer)
+    const userAnswer = decode(question.allAnswers[chosenAnswer])
+    const currentQuestion = decode(question.question)
 
     return(
     <div
